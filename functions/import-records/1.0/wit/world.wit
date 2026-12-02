@@ -1,0 +1,56 @@
+package betty-blocks:import-records@1.0.0;
+
+interface import-records {
+    use betty-blocks-types:data-api/data-api@3.0.0.{helper-context};
+    use betty-blocks-types:types/types@3.0.0.{betty-model, betty-property-path, betty-value};
+
+    type json-string = string;
+
+    enum file-type {
+        csv,
+        excel,
+    }
+
+    enum delimiter {
+        auto,
+        semicolon,
+        comma,
+        pipe,
+        tab,
+    }
+
+    enum column-check {
+        off,
+        required,
+        mapped,
+        exact,
+    }
+
+    record import-result {
+        %result: string,
+        column-errors: string,
+    }
+
+    import-records: func(
+        helper-context: helper-context,
+        file: betty-value,
+        file-type: file-type,
+        delimiter: delimiter,
+        model: betty-model,
+        import-mapping: json-string,
+        format-mapping: json-string,
+        default-mapping: json-string,
+        deduplicate: option<bool>,
+        unique-property: option<list<betty-property-path>>,
+        update-mapping: json-string,
+        column-check: column-check,
+    ) -> result<import-result, string>;
+}
+
+world import-records-world {
+    import betty-blocks-types:data-api/data-api@3.0.0;
+    import betty-blocks-types:types/types@3.0.0;
+    import wasi:http/outgoing-handler@0.2.6;
+
+    export import-records;
+}

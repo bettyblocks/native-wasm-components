@@ -1,0 +1,21 @@
+[package]
+name = "import-records"
+edition = "2024"
+version = "1.0.0"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+calamine = { version = "0.38", default-features = false, features = ["chrono"] }
+chrono = { version = "0.4.45", default-features = false, features = ["alloc"] }
+csv = "1.4"
+encoding_rs = "0.8.35"
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.150"
+wit-bindgen = "0.42.0"
+wasi = "0.14.2"
+waki = "0.5.1"
+
+[dev-dependencies]
+rust_xlsxwriter = { version = "0.103.0", default-features = false }
