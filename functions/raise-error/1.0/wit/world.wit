@@ -1,0 +1,10 @@
+package betty-blocks:raise-error@1.0.0;
+
+interface raise-error {
+    /// Fails the action with the given error message. It never returns `ok`.
+    raise-error: func(error-message: string) -> result<_, string>;
+}
+
+world main {
+    export raise-error;
+}

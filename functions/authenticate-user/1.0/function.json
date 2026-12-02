@@ -1,0 +1,37 @@
+{
+  "description": "Authenticates a user",
+  "label": "Authenticate User",
+  "category": "Authentication",
+  "icon": {
+    "name": "UserArrowInIcon",
+    "color": "Teal"
+  },
+  "options": [
+    {
+      "meta": {
+        "type": "AuthenticationProfile",
+        "validations": {
+          "required": true
+        }
+      },
+      "name": "authenticationProfile",
+      "label": "Authentication Profile",
+      "info": "The authentication profile you want to use to authenticate the user."
+    },
+    {
+      "meta": {
+        "type": "Output",
+        "output": {
+          "type": "Text"
+        },
+        "validations": {
+          "required": true
+        }
+      },
+      "name": "as",
+      "label": "As",
+      "info": "The name of the variable you want for the generated token."
+    }
+  ],
+  "yields": "NONE"
+}
