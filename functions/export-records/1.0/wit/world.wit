@@ -1,0 +1,52 @@
+package betty-blocks:export-records@1.0.0;
+
+interface export-records {
+    use betty-blocks-types:data-api/data-api@3.0.0.{helper-context};
+    use betty-blocks-types:types/types@3.0.0.{betty-model, betty-property};
+
+    type json-string = string;
+
+    enum file-type {
+        csv,
+        excel,
+    }
+
+    enum sort-order {
+        ASC,
+        DESC,
+    }
+
+    enum delimiter {
+        semicolon,
+        comma,
+        pipe,
+        tab,
+        space,
+    }
+
+    export-records: func(
+        helper-context: helper-context,
+        file-type: file-type,
+        model-source: betty-model,
+        filter: option<string>,
+        filter-variables: json-string,
+        property-sort: option<list<betty-property>>,
+        sort-order: sort-order,
+        delimiter: delimiter,
+        model-target: betty-model,
+        property-target: list<betty-property>,
+        file-name: option<string>,
+        export-property-mapping: json-string,
+        format-property-mapping: json-string,
+        use-bom: option<bool>,
+        escape-formulas: option<bool>,
+    ) -> result<string, string>;
+}
+
+world export-records-world {
+    import betty-blocks-types:data-api/data-api@3.0.0;
+    import betty-blocks-types:types/types@3.0.0;
+    import betty-blocks-types:upload-file/upload-file@4.0.0;
+
+    export export-records;
+}
