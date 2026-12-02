@@ -1,0 +1,27 @@
+package betty-blocks:jsonpath@1.0.0;
+
+interface jsonpath {
+    use betty-blocks-types:types/types@3.1.0.{betty-value, json-string};
+
+    /// The type of the output variable. The step sets only the output of this type.
+    enum output-type {
+        text,
+        number,
+        boolean,
+    }
+
+    /// One field for each output of the step. Only the field of the selected output type has a
+    /// value, and only when the path selects a value.
+    record jsonpath-output {
+        text: option<json-string>,
+        number: option<json-string>,
+        boolean: option<json-string>,
+    }
+
+    /// Selects the first value in `data` that `path` matches.
+    jsonpath: func(data: betty-value, path: string, output-type: output-type) -> result<jsonpath-output, string>;
+}
+
+world main {
+    export jsonpath;
+}

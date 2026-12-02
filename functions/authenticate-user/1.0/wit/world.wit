@@ -1,0 +1,32 @@
+package betty-blocks:authenticate-user@1.0.0;
+
+interface authenticate-user {
+    use betty-blocks-types:data-api/data-api@3.0.0.{data-api};
+    use betty-blocks-types:types/types@3.0.0.{json-string};
+
+    /// The value of the AuthenticationProfile option: the profile and the credentials of the user.
+    /// TODO: no shared Betty type exists for this value. `betty-authentication-profile` of
+    /// betty-blocks-types:types has only the id. The runtime must give the kind of the profile and
+    /// the credentials, and wit-ui-generator shows this record as one opaque object.
+    record authentication-profile-option {
+        /// The uuid of the authentication profile.
+        id: string,
+        /// The kind of the authentication profile, for example `usernamePassword`.
+        kind: string,
+        /// The username, for a profile of the kind `usernamePassword`.
+        username: option<string>,
+        /// The password, for a profile of the kind `usernamePassword`.
+        password: option<string>,
+        /// The id of the user record, for the other kinds.
+        user-id: option<s64>,
+    }
+
+    /// Generates a JWT for the user through the `generateJwt` mutation of the data-api.
+    /// Returns the `generateJwt` object: `jwtToken`, `refreshToken`, the expiry fields and `isValid`.
+    authenticate-user: func(data-api: borrow<data-api>, authentication-profile: authentication-profile-option) -> result<json-string, string>;
+}
+
+world main {
+    import betty-blocks-types:data-api/data-api@3.0.0;
+    export authenticate-user;
+}
